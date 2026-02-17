@@ -1,0 +1,51 @@
+models:
+  small_fast:
+    name: "microsoft/phi-2"
+    type: "causal_lm"
+    cost_per_token: 0.0001
+    avg_latency_ms: 50
+    quality_tier: 1
+    max_context: 2048
+    
+  medium_balanced:
+    name: "mistralai/Mistral-7B-v0.1"
+    type: "causal_lm"
+    cost_per_token: 0.001
+    avg_latency_ms: 200
+    quality_tier: 2
+    max_context: 8192
+    
+  large_quality:
+    name: "meta-llama/Llama-2-13b-hf"
+    type: "causal_lm"
+    cost_per_token: 0.005
+    avg_latency_ms: 500
+    quality_tier: 3
+    max_context: 4096
+
+budgets:
+  default:
+    max_cost_per_request: 0.01
+    max_latency_ms: 1000
+    min_quality_tier: 1
+    daily_cost_limit: 1.0
+    
+  strict:
+    max_cost_per_request: 0.001
+    max_latency_ms: 100
+    min_quality_tier: 1
+    daily_cost_limit: 0.1
+    
+  quality_focused:
+    max_cost_per_request: 0.1
+    max_latency_ms: 5000
+    min_quality_tier: 2
+    daily_cost_limit: 10.0
+
+routing:
+  strategy: "learned"
+  complexity_threshold_simple: 50
+  complexity_threshold_medium: 200
+  enable_cascading: true
+  enable_early_exit: true
+  fallback_model: "small_fast"

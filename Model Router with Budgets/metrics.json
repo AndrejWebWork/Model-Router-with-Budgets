@@ -1,0 +1,29 @@
+[
+  {
+    "timestamp": 1767205216.729269,
+    "prompt_length": 30,
+    "complexity": 9.0,
+    "model": "small_fast",
+    "cost": 0.0005,
+    "latency": 6075.826406478882,
+    "quality": 74.8
+  },
+  {
+    "timestamp": 1767205217.521616,
+    "prompt_length": 67,
+    "complexity": 33.7,
+    "model": "medium_balanced",
+    "cost": 0.005,
+    "latency": 791.8198108673096,
+    "quality": 71.43283582089552
+  },
+  {
+    "timestamp": 1767205217.5217938,
+    "prompt_length": 27,
+    "complexity": 14.7,
+    "model": "small_fast",
+    "cost": 0.0005,
+    "latency": 0.06508827209472656,
+    "quality": 74.8
+  }
+]
